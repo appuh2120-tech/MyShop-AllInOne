@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Shop with Search & Filter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+        h1 { text-align:center; }
+        .product { background:white; padding:15px; margin:10px 0; border-radius:5px; }
+        input, select { padding:8px; margin:5px; width:200px; }
+        button { padding:6px 12px; margin-left:5px; cursor:pointer; border-radius:4px; background:orange; color:white; border:none; }
+    </style>
+</head>
+<body>
+
+<h1>🛒 Shop - Search & Filter</h1>
+
+<div>
+    <input type="text" id="searchInput" placeholder="Search Products">
+    <select id="categorySelect">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Books">Books</option>
+    </select>
+    <select id="priceSelect">
+        <option value="">All Prices</option>
+        <option value="0-500">0 - 500</option>
+        <option value="501-1000">501 - 1000</option>
+        <option value="1001-5000">1001 - 5000</option>
+    </select>
+    <button onclick="filterProducts()">Filter</button>
+</div>
+
+<div id="productsList"></div>
+
+<script>
+    const products = [
+        { name:"Laptop", price:45000, category:"Electronics" },
+        { name:"Shirt", price:799, category:"Clothing" },
+        { name:"Smartphone", price:12000, category:"Electronics" },
+        { name:"Book - JS Guide", price:499, category:"Books" },
+        { name:"Jacket", price:1500, category:"Clothing" },
+        { name:"Headphones", price:1200, category:"Electronics" }
+    ];
+
+    function displayProducts(list) {
+        const container = document.getElementById("productsList");
+        container.innerHTML = "";
+        list.forEach(p => {
+            container.innerHTML += `<div class="product">
+                <strong>${p.name}</strong> <br>
+                Category: ${p.category} <br>
+                Price: ₹${p.price}
+            </div>`;
+        });
+    }
+
+    function filterProducts() {
+        const search = document.getElementById("searchInput").value.toLowerCase();
+        const category = document.getElementById("categorySelect").value;
+        const price = document.getElementById("priceSelect").value;
+
+        let filtered = products.filter(p => {
+            let match = true;
+            if (search) match = match && p.name.toLowerCase().includes(search);
+            if (category) match = match && p.category === category;
+            if (price) {
+                let [min,max] = price.split("-").map(Number);
+                match = match && p.price >= min && p.price <= max;
+            }
+            return match;
+        });
+
+        displayProducts(filtered);
+    }
+
+    displayProducts(products);
+</script>
+
+</body>
+</html>
